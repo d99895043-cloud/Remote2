@@ -1,0 +1,40 @@
+# AETHOS SOCIAL CLOUD v6.0 - ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aethos-config
+  namespace: aethos-production
+data:
+  DATABASE_URL: "postgresql://aethos-db.aethos.svc.cluster.local:5432/aethos"
+  REDIS_URL: "redis://aethos-redis.aethos.svc.cluster.local:6379"
+  KAFKA_BROKERS: "aethos-kafka.aethos.svc.cluster.local:9092"
+  QDRANT_URL: "http://aethos-qdrant.aethos.svc.cluster.local:6333"
+  LOG_LEVEL: "info"
+  METRICS_ENABLED: "true"
+  TRACING_ENABLED: "true"
+  RATE_LIMIT_PER_SECOND: "1000"
+  MAX_CONCURRENT_AGENTS: "10000"
+  SWARM_ROTATION_INTERVAL_MS: "300000"
+  TOR_CIRCUIT_LIFETIME_MS: "600000"
+  CAPTCHA_SOLVER_TIMEOUT_MS: "30000"
+  VIRAL_PREDICTION_MODEL: "quantum-meme-v6"
+  SENTIMENT_ANALYSIS_MODEL: "psychographic-profiler-v6"
+  AVATAR_GENERATOR_MODEL: "synthetic-reality-v6"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aethos-platform-config
+  namespace: aethos-production
+data:
+  TIKTOK_API_VERSION: "v2"
+  INSTAGRAM_API_VERSION: "v18"
+  TWITTER_API_VERSION: "v2"
+  FACEBOOK_API_VERSION: "v19"
+  LINKEDIN_API_VERSION: "v2"
+  YOUTUBE_API_VERSION: "v3"
+  PINTEREST_API_VERSION: "v5"
+  SNAPCHAT_API_VERSION: "v1"
+  ADAPTER_TIMEOUT_MS: "30000"
+  RETRY_MAX_ATTEMPTS: "3"
+  BACKOFF_BASE_MS: "1000"

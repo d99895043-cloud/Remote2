@@ -1,0 +1,217 @@
+==============================================================================
+AETHOS SOCIAL CLOUD v6.0 "SINGULARITY" - ARCHITECTURE COMPLÈTE DU PROJET
+==============================================================================
+Répertoire Racine: /workspace/SMI2
+Total Fichiers Estimés: 165+
+Langages: TypeScript, React, Rust (WASM), Python, Shell, HCL, YAML
+==============================================================================
+
+SMI2/
+│
+├── .github/
+│   └── workflows/
+│       ├── deploy-production.yml       # CI/CD Production
+│       ├── run-chaos-tests.yml         # Tests de résilience auto
+│       └── security-audit.yml          # Audit sécurité automatique
+│
+├── config/
+│   ├── environment/
+│   │   ├── .env.example                # Modèle variables env
+│   │   └── production.env              # Config prod (générée)
+│   ├── ai-models/
+│   │   └── model-registry.json         # Registry modèles IA
+│   └── i18n/
+│       ├── en.json                     # Traduction Anglaise
+│       └── fr.json                     # Traduction Française
+│
+├── docs/
+│   ├── ARCHITECTURE.md                 # Vue d'ensemble système
+│   ├── COGNITIVE-TRIAD.md              # Docs Triade Cognitive
+│   ├── GHOST-SWARM.md                  # Docs Infrastructure Fantôme
+│   ├── TURBO-GROWTH.md                 # Docs Moteur de Croissance
+│   ├── NEURAL-LINK.md                  # Guide BCI/Voice
+│   ├── DEPLOYMENT-GUIDE.md             # Guide IDAS
+│   ├── API-SPEC.md                     # Spécifications API
+│   └── SECURITY-COMPLIANCE.md          # Politique Sécurité & RGPD
+│
+├── infra/
+│   ├── kubernetes/
+│   │   ├── deployment.yaml             # Déploiement K8s
+│   │   ├── service.yaml                # Services & Ingress
+│   │   ├── hpa.yaml                    # Auto-scaling
+│   │   └── configmap.yaml              # Configs K8s
+│   ├── terraform/
+│   │   ├── main.tf                     # Provisioning Cloud
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   └── docker/
+│       ├── Dockerfile.cognitive        # Image IA
+│       ├── Dockerfile.frontend         # Image Web
+│       └── docker-compose.yml          # Orchestration locale
+│
+├── scripts/
+│   ├── build_project.sh                # SCRIPT MAÎTRE DE CONSTRUCTION
+│   ├── install.sh                      # IDAS (Déploiement Autonome)
+│   ├── deploy-idas.sh                  # Déploiement avancé
+│   ├── backup-db.sh                    # Sauvegarde BDD
+│   ├── rotate-keys.sh                  # Rotation clés crypto
+│   ├── health-check.sh                 # Check intégrité
+│   └── dev-watch.sh                    # Mode dev (Hot-reload)
+│
+├── src/
+│   │
+│   ├── cognitive/                      # TRIADE COGNITIVE
+│   │   ├── omni-mind/
+│   │   │   ├── core-strategist.ts
+│   │   │   ├── guardian-module.ts
+│   │   │   └── decision-router.ts
+│   │   ├── nexus-hive/
+│   │   │   ├── collective-memory.ts
+│   │   │   ├── reputation-system.ts
+│   │   │   └── darwinian-core.ts
+│   │   ├── nova-genesis/
+│   │   │   ├── creative-engine.ts
+│   │   │   ├── genetic-algorithms.ts
+│   │   │   └── empathy-adapter.ts
+│   │   └── orchestrator.ts
+│   │
+│   ├── ghost-swarm/                    # INFRASTRUCTURE FANTÔME
+│   │   ├── tor-network/
+│   │   │   ├── circuit-builder.ts
+│   │   │   ├── bridge-manager.ts
+│   │   │   └── exit-node-rotator.ts
+│   │   ├── device-farm/
+│   │   │   ├── emulator-factory.ts
+│   │   │   ├── fingerprint-spoofer.ts
+│   │   │   └── bio-mimicry-engine.ts
+│   │   ├── platform-adapters/
+│   │   │   ├── tiktok-adapter.ts
+│   │   │   ├── instagram-adapter.ts
+│   │   │   ├── linkedin-adapter.ts
+│   │   │   ├── twitter-adapter.ts
+│   │   │   ├── facebook-adapter.ts
+│   │   │   ├── youtube-adapter.ts
+│   │   │   ├── pinterest-adapter.ts
+│   │   │   └── snapchat-adapter.ts
+│   │   ├── warmup-engine/
+│   │   │   ├── history-generator.ts
+│   │   │   └── cookie-seeder.ts
+│   │   └── swarm-controller.ts
+│   │
+│   ├── turbo-growth/                   # MOTEUR DE CROISSANCE
+│   │   ├── quantum-sync/
+│   │   │   ├── phase-locked-loop.ts
+│   │   │   └── global-wave-generator.ts
+│   │   ├── psychographic-profiler/
+│   │   │   ├── sentiment-analyzer.ts
+│   │   │   └── tone-adapter.ts
+│   │   ├── chameleon-protocol/
+│   │   │   ├── algo-detector.ts
+│   │   │   └── signature-mutator.ts
+│   │   ├── captcha-brain/
+│   │   │   ├── consensus-solver.ts
+│   │   │   └── vision-model.ts
+│   │   └── action-executor.ts
+│   │
+│   ├── modules-v6/                     # NOUVEAUX MODULES v6.0
+│   │   ├── synthetic-reality/
+│   │   │   ├── avatar-generator.ts
+│   │   │   ├── personality-engine.ts
+│   │   │   └── live-stream-director.ts
+│   │   ├── metaverse-teleport/
+│   │   │   ├── world-connector.ts
+│   │   │   ├── asset-transcoder.ts
+│   │   │   └── cross-world-campaign.ts
+│   │   ├── quantum-meme/
+│   │   │   ├── viral-predictor.ts
+│   │   │   ├── auto-mutator.ts
+│   │   │   └── trend-surfer.ts
+│   │   ├── neuro-immune/
+│   │   │   ├── threat-radar.ts
+│   │   │   ├── auto-countermeasure.ts
+│   │   │   └── reputation-health.ts
+│   │   ├── consciousness-market/
+│   │   │   ├── order-book.ts
+│   │   │   ├── smart-contract-deployer.ts
+│   │   │   └── portfolio-tracker.ts
+│   │   ├── temporal-destiny/
+│   │   │   ├── timeline-simulator.ts
+│   │   │   └── future-locker.ts
+│   │   └── dark-social/
+│   │       └── sonar-engine.ts
+│   │
+│   ├── frontend/                       # INTERFACE UTILISATEUR
+│   │   ├── pages/
+│   │   │   ├── DeploymentNexus.tsx
+│   │   │   ├── SingularityHorizon.tsx
+│   │   │   ├── EvolutionTimeline.tsx
+│   │   │   ├── DarkSocialRadar.tsx
+│   │   │   └── DreamReplayTheater.tsx
+│   │   ├── components/
+│   │   │   ├── neural/
+│   │   │   │   ├── NeuralSyncDeck.tsx
+│   │   │   │   └── ThoughtVisualizer.tsx
+│   │   │   ├── security/
+│   │   │   │   ├── ImmunityMatrix.tsx
+│   │   │   │   └── ThreatHeatmap.tsx
+│   │   │   ├── evolution/
+│   │   │   │   ├── GeneticLab.tsx
+│   │   │   │   └── DNAStrandViewer.tsx
+│   │   │   └── market/
+│   │   │       ├── SymbiosisNexus.tsx
+│   │   │       └── PartnerMatchmaker.tsx
+│   │   ├── hooks/
+│   │   │   ├── useNeuralLink.ts
+│   │   │   ├── useCognitiveState.ts
+│   │   │   └── useRealTimeMetrics.ts
+│   │   ├── utils/
+│   │   │   ├── webgpu-renderer.ts
+│   │   │   └── wasm-loader.ts
+│   │   ├── styles/
+│   │   │   └── globals.css
+│   │   └── App.tsx
+│   │
+│   ├── governance/                     # SÉCURITÉ & GOUVERNANCE
+│   │   ├── compliance-engine.ts
+│   │   ├── ethical-guardrails.ts
+│   │   ├── audit-logger.ts
+│   │   ├── rbac-manager.ts
+│   │   └── crypto-utils.ts
+│   │
+│   ├── data-mesh/                      # DATA & STREAMING
+│   │   ├── kafka-producer.ts
+│   │   ├── schema-validator.ts
+│   │   └── real-time-aggregator.ts
+│   │
+│   ├── agents/                         # MICRO-AGENTS
+│   │   ├── agent-factory.ts
+│   │   ├── local-memory.ts
+│   │   └── negotiation-protocol.ts
+│   │
+│   ├── acee/                           # AUTO-ÉVOLUTION
+│   │   ├── update-detector.ts
+│   │   ├── patch-generator.ts
+│   │   └── rollback-manager.ts
+│   │
+│   ├── testing/                        # TESTS & CHAOS
+│   │   ├── unit/
+│   │   ├── integration/
+│   │   ├── load-testing/
+│   │   │   └── swarm-stress-test.ts
+│   │   └── chaos-engineering/
+│   │       └── network-partition-test.ts
+│   │
+│   └── types/
+│       └── global.ts
+│
+├── package.json
+├── tsconfig.json
+├── jest.config.js
+├── tailwind.config.js
+├── README.md
+├── LICENSE
+└── .gitignore
+
+==============================================================================
+FIN DE L'ARCHITECTURE
+==============================================================================
