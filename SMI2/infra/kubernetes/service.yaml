@@ -1,0 +1,63 @@
+# AETHOS SOCIAL CLOUD v6.0 - Kubernetes Services
+apiVersion: v1
+kind: Service
+metadata:
+  name: aethos-cognitive-service
+  namespace: aethos-production
+spec:
+  selector:
+    app: aethos-cognitive-core
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+  - name: metrics
+    port: 9090
+    targetPort: 9090
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aethos-ghost-swarm-service
+  namespace: aethos-production
+spec:
+  selector:
+    app: aethos-ghost-swarm
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3001
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Ingress
+metadata:
+  name: aethos-ingress
+  namespace: aethos-production
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  tls:
+  - hosts:
+    - api.aethos.social
+    secretName: aethos-tls-secret
+  rules:
+  - host: api.aethos.social
+    http:
+      paths:
+      - path: /cognitive
+        pathType: Prefix
+        backend:
+          service:
+            name: aethos-cognitive-service
+            port:
+              number: 80
+      - path: /swarm
+        pathType: Prefix
+        backend:
+          service:
+            name: aethos-ghost-swarm-service
+            port:
+              number: 80
